@@ -693,6 +693,17 @@ x-data="searchPage()" x-effect="window.setBodyScrollLock(mobileMenuOpen || reque
                     const query = params.toString();
                     const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
                     window.history.replaceState({}, '', nextUrl);
+                    const paginated = params.has('page');
+                    document.querySelector('meta[name="robots"]')?.setAttribute('content', paginated || !query ? 'index, follow' : 'noindex, follow');
+                    const canonical = document.querySelector('link[rel="canonical"]');
+                    if (paginated) {
+                        canonical?.remove();
+                    } else if (!canonical) {
+                        const link = document.createElement('link');
+                        link.rel = 'canonical';
+                        link.href = window.location.origin + window.location.pathname;
+                        document.head.append(link);
+                    }
                 },
                 initFromQueryParams() {
                     const params = new URLSearchParams(window.location.search);

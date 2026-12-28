@@ -4,7 +4,10 @@ namespace App\Support;
 
 final class PublicSeo
 {
-    private const PAGINATED_ROUTES = ['search.index', 'blog.index', 'news.index'];
+    private const PAGINATED_ROUTES = [
+        'search.index', 'catalog.index', 'catalog.category', 'directions.index', 'directions.show',
+        'blog.index', 'news.index',
+    ];
 
     public static function canonicalUrl(): ?string
     {
@@ -13,23 +16,19 @@ final class PublicSeo
 
     public static function robots(): string
     {
-        if (request()->query() === []) {
-            return 'index, follow';
-        }
-
-        return self::isPaginationOnly() ? 'index, follow' : 'noindex, follow';
+        return request()->query() === [] || self::isPaginationPage() ? 'index, follow' : 'noindex, follow';
     }
 
     public static function title(string $title): string
     {
-        $page = self::isPaginationPage() ? self::pageNumber() : null;
+        $page = self::metadataPageNumber();
 
         return $page === null ? $title : $title.(request()->routeIs('blog.index', 'news.index') ? ' - Страница ' : ' - страница ').$page;
     }
 
     public static function description(string $description): string
     {
-        $page = self::isPaginationPage() ? self::pageNumber() : null;
+        $page = self::metadataPageNumber();
 
         if ($page === null) {
             return $description;
@@ -54,11 +53,14 @@ final class PublicSeo
             && in_array(request()->route()?->getName(), self::PAGINATED_ROUTES, true);
     }
 
-    private static function isPaginationOnly(): bool
+    private static function metadataPageNumber(): ?int
     {
-        $query = request()->query();
+        $page = self::pageNumber();
+        if (request()->routeIs('search.index')) {
+            return $page;
+        }
 
-        return count($query) === 1 && array_key_exists('page', $query) && self::isPaginationPage();
+        return request()->routeIs('blog.index', 'news.index') && $page > 1 ? $page : null;
     }
 
     private static function pageNumber(): ?int
@@ -71,6 +73,6 @@ final class PublicSeo
 
         $page = filter_var($value, FILTER_VALIDATE_INT);
 
-        return $page !== false && $page >= (request()->routeIs('blog.index', 'news.index') ? 2 : 1) ? (int) $page : null;
+        return $page !== false && $page >= 1 ? $page : null;
     }
 }

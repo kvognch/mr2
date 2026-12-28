@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use App\Http\Middleware\TrustProxies;
+use App\Http\Middleware\RedirectIndexPhp;
 use Illuminate\Http\Middleware\HandleCors;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use Illuminate\Foundation\Http\Middleware\ValidatePostSize;
@@ -39,6 +40,7 @@ class Kernel extends HttpKernel
     protected $middleware = [
         // \App\Http\Middleware\TrustHosts::class,
         TrustProxies::class,
+        RedirectIndexPhp::class,
         HandleCors::class,
         PreventRequestsDuringMaintenance::class,
         ValidatePostSize::class,

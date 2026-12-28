@@ -305,6 +305,17 @@ x-data="{ mobileMenuOpen: false, requestModalOpen: false, ratingInfoModalOpen: f
 
                     results.innerHTML = nextResults.innerHTML;
 
+                    for (const selector of ['meta[name="robots"]', 'link[rel="canonical"]']) {
+                        const current = document.head.querySelector(selector);
+                        const next = documentFragment.head.querySelector(selector);
+                        if (next) {
+                            if (current) current.replaceWith(next);
+                            else document.head.append(next);
+                        } else {
+                            current?.remove();
+                        }
+                    }
+
                     if (updateHistory) {
                         const nextUrl = new URL(url, window.location.href);
                         window.history.pushState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
