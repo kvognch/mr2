@@ -287,43 +287,18 @@
                     >{{ $websiteText }}</a
                   >
                 </div>
-                <div class="grid 2xs:grid-cols-2 xs:gap-5 md:gap-10">
-                  <p class="text-xs 2xs:text-sm sm:text_1 text-brand-gray-dark">
-                    Социальные сети
-                  </p>
-                  <div class="flex-base gap-5 lg:*:gap-10">
-                    <a href="{{ $socialTelegram }}" target="_blank" rel="noopener noreferrer" class="shrink-0 hover:scale-125 smooth">
-                      <img
-                        src="{{ asset('assets/svgs/telegram.svg') }}"
-                        alt="Telegram"
-                        class="agent-social-icon size-5 lg:size-8"
-                      />
-                    </a>
-                    <a href="{{ $socialVk }}" target="_blank" rel="noopener noreferrer" class="shrink-0 hover:scale-125 smooth">
-                      <img
-                        src="{{ asset('assets/svgs/wk.svg') }}"
-                        alt="WK"
-                        class="agent-social-icon size-5 lg:size-8"
-                      />
-                    </a>
-                    <a href="{{ $socialWhatsapp }}" target="_blank" rel="noopener noreferrer" class="shrink-0 hover:scale-125 smooth">
-                      <img
-                        src="{{ asset('assets/svgs/whatsapp.svg') }}"
-                        alt="Whatsapp"
-                        class="agent-social-icon size-5 lg:size-8"
-                      />
-                    </a>
-                    @if ($socialMax !== '#')
-                      <a href="{{ $socialMax }}" target="_blank" rel="noopener noreferrer" class="shrink-0 hover:scale-125 smooth">
-                        <img
-                          src="{{ asset('assets/svgs/max.svg') }}"
-                          alt="Max"
-                          class="agent-social-icon size-5 lg:size-8"
-                        />
-                      </a>
-                    @endif
+                @if ($socialLinks !== [])
+                  <div class="grid 2xs:grid-cols-2 xs:gap-5 md:gap-10">
+                    <p class="text-xs 2xs:text-sm sm:text_1 text-brand-gray-dark">Социальные сети</p>
+                    <div class="flex-base gap-5 lg:*:gap-10">
+                      @foreach ($socialLinks as $link)
+                        <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" class="shrink-0 hover:scale-125 smooth">
+                          <img src="{{ asset('assets/svgs/'.$link['icon']) }}" alt="{{ $link['label'] }}" class="agent-social-icon size-5 lg:size-8" />
+                        </a>
+                      @endforeach
+                    </div>
                   </div>
-                </div>
+                @endif
                 <div class="grid 2xs:grid-cols-2 xs:gap-5 md:gap-10">
                   <p class="text-sm xs:text_1 text-brand-gray-dark">Телефон</p>
                   <a

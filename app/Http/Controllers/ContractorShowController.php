@@ -117,6 +117,19 @@ class ContractorShowController extends Controller
             ->values()
             ->all();
 
+        $socialLinks = [];
+        foreach ([
+            ['Telegram', 'telegram.svg', $contractor->social_telegram],
+            ['ВКонтакте', 'wk.svg', $contractor->social_vk],
+            ['WhatsApp', 'whatsapp.svg', $contractor->social_whatsapp],
+            ['Max', 'max.svg', $contractor->social_max],
+        ] as [$label, $icon, $value]) {
+            $url = trim((string) $value);
+            if ($url !== '' && $url !== '#') {
+                $socialLinks[] = compact('label', 'icon', 'url');
+            }
+        }
+
         return view('agent.show', [
             'contractor' => $contractor,
             'seo' => $seo,
@@ -150,10 +163,7 @@ class ContractorShowController extends Controller
             'branchContactsLines' => $branchContactsLines,
             'branchContactsText' => (string) $branchContactsText,
             'additionalInfoText' => (string) ($contractor->additional_info ?: 'Дополнительная информация о компании, режимы работы, условия оплаты, нюансы по территории работы компании, дублирующая информация по компаниям, важные моменты по работе, специфика работы, любая другая важная информация необходимая пользователю'),
-            'socialTelegram' => (string) ($contractor->social_telegram ?: '#'),
-            'socialVk' => (string) ($contractor->social_vk ?: '#'),
-            'socialWhatsapp' => (string) ($contractor->social_whatsapp ?: '#'),
-            'socialMax' => (string) ($contractor->social_max ?: '#'),
+            'socialLinks' => $socialLinks,
             'resourceColumns' => $resourceColumns,
             'smrResourceAbbreviations' => $smrResourceAbbreviations,
             'pirResourceAbbreviations' => $pirResourceAbbreviations,
